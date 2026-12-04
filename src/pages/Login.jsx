@@ -13,16 +13,7 @@ export default function Login() {
     Swal.fire({
       icon: "error",
       title: "Error al iniciar sesión",
-      html: `
-        <p class="mb-2">${motivo}</p>
-        <div class="text-start small bg-light p-3 rounded border">
-          <b>Recuerda que tu contraseña debe cumplir con:</b><br/>
-          • Más de 8 caracteres<br/>
-          • Al menos una mayúscula (A-Z)<br/>
-          • Al menos un número (0-9)<br/>
-          • Al menos un carácter especial (!@#$%...)
-        </div>
-      `
+      text: motivo
     });
   };
 
@@ -46,17 +37,23 @@ export default function Login() {
       return;
     }
 
+    const payload = {
+      usuario: datos.nombre.trim(),
+      password: datos.password
+    };
+
     setCargando(true);
     try {
-      const res = await loginUsuario(datos);
+      const res = await loginUsuario(payload);
       setCargando(false);
 
       if (res.ok && res.usuario) {
+        const nombreMostrar = res.usuario.usuario || res.usuario.nombre || datos.nombre.trim();
         localStorage.setItem("usuario", JSON.stringify(res.usuario));
 
         await Swal.fire({
           icon: "success",
-          title: `¡Bienvenido, ${res.usuario.nombre}!`,
+          title: `¡Bienvenido, ${nombreMostrar}!`,
           confirmButtonText: "Entrar"
         });
 
@@ -73,39 +70,58 @@ export default function Login() {
 
   return (
     <div className="min-vh-100 d-flex align-items-center justify-content-center bg-light p-3">
-      <div className="card shadow border-0 rounded-4 p-4" style={{ maxWidth: "420px", width: "100%" }}>
-        <h3 className="text-center fw-bold text-primary mb-1">Iniciar Sesión</h3>
-        <p className="text-center text-muted small mb-4">Ingresa tu usuario y contraseña</p>
+      <div className="row g-4 align-items-center justify-content-center w-100" style={{ maxWidth: "820px" }}>
+        <div className="col-12 col-md-6">
+          <div className="card shadow border-0 rounded-4 p-4">
+            <h3 className="text-center fw-bold text-primary mb-1">Iniciar Sesión</h3>
+            <p className="text-center text-muted small mb-4">Ingresa tu usuario y contraseña</p>
 
-        <form onSubmit={handleSubmit(entrar, camposVacios)} noValidate>
-          <div className="mb-3">
-            <label className="form-label fw-semibold">Usuario</label>
-            <input
-              type="text"
-              className="form-control form-control-lg"
-              placeholder="Tu usuario"
-              {...register("nombre", { required: true })}
-            />
+            <form onSubmit={handleSubmit(entrar, camposVacios)} noValidate>
+              <div className="mb-3">
+                <label className="form-label fw-semibold">Usuario</label>
+                <input
+                  type="text"
+                  className="form-control form-control-lg"
+                  placeholder="Tu usuario"
+                  {...register("nombre", { required: true })}
+                />
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-semibold">Contraseña</label>
+                <input
+                  type="password"
+                  className="form-control form-control-lg"
+                  placeholder="••••••••"
+                  {...register("password", { required: true })}
+                />
+              </div>
+
+              <button type="submit" className="btn btn-primary btn-lg w-100 fw-semibold mb-2" disabled={cargando}>
+                {cargando ? "Verificando..." : "Iniciar Sesion"}
+              </button>
+
+              <Link to="/registro" className="btn btn-outline-primary w-100">
+                Registrarse
+              </Link>
+            </form>
           </div>
+        </div>
 
-          <div className="mb-4">
-            <label className="form-label fw-semibold">Contraseña</label>
-            <input
-              type="password"
-              className="form-control form-control-lg"
-              placeholder="••••••••"
-              {...register("password", { required: true })}
-            />
+        <div className="col-12 col-md-6">
+          <div className="bg-body-tertiary border rounded-4 p-4 small">
+            <div className="fw-semibold mb-2 text-dark">Sugerencias para tu cuenta:</div>
+            <p className="text-muted mb-2">
+              Usa el mismo usuario y contraseña con los que creaste tu cuenta.
+            </p>
+            <hr className="my-2" />
+            <div className="fw-semibold mb-1 text-dark">Reglas de contraseña:</div>
+            <div>• Más de 8 caracteres</div>
+            <div>• Al menos una mayúscula (A-Z)</div>
+            <div>• Al menos un número (0-9)</div>
+            <div>• Al menos un carácter especial (!@#$%...)</div>
           </div>
-
-          <button type="submit" className="btn btn-primary btn-lg w-100 fw-semibold mb-2" disabled={cargando}>
-            {cargando ? "Verificando..." : "Iniciar Sesion"}
-          </button>
-
-          <Link to="/registro" className="btn btn-outline-primary w-100">
-            Registrarse
-          </Link>
-        </form>
+        </div>
       </div>
     </div>
   );

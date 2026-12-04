@@ -46,9 +46,15 @@ export default function Registro() {
       return;
     }
 
+    const payload = {
+      usuario: datos.nombre,
+      correo: datos.email,
+      password: datos.password
+    };
+
     setCargando(true);
     try {
-      const res = await registrarUsuario(datos);
+      const res = await registrarUsuario(payload);
       setCargando(false);
 
       if (res.ok) {
@@ -76,46 +82,60 @@ export default function Registro() {
   };
 
   return (
-    <div className="d-flex justify-content-center py-4 px-3">
-      <div className="card shadow border-0 rounded-4 p-4" style={{ maxWidth: "460px", width: "100%" }}>
-        <h3 className="text-center fw-bold text-primary mb-1">Crear Cuenta</h3>
-        <p className="text-center text-muted small mb-4">Registra tu usuario, correo y contraseña</p>
+    <div className="min-vh-100 d-flex align-items-center justify-content-center bg-light py-4 px-3">
+      <div className="row g-4 align-items-center justify-content-center w-100" style={{ maxWidth: "880px" }}>
+        <div className="col-12 col-md-6">
+          <div className="card shadow border-0 rounded-4 p-4">
+            <h3 className="text-center fw-bold text-primary mb-1">Crear Cuenta</h3>
+            <p className="text-center text-muted small mb-4">Registra tu usuario, correo y contraseña</p>
 
-        <form onSubmit={handleSubmit(enviar, camposVacios)} noValidate>
-          <div className="mb-3">
-            <label className="form-label fw-semibold">Usuario</label>
-            <input
-              type="text"
-              className="form-control form-control-lg"
-              placeholder="Ej. edwin123"
-              {...register("nombre", { required: true })}
-            />
+            <form onSubmit={handleSubmit(enviar, camposVacios)} noValidate>
+              <div className="mb-3">
+                <label className="form-label fw-semibold">Usuario</label>
+                <input
+                  type="text"
+                  className="form-control form-control-lg"
+                  placeholder="Ej. edwin123"
+                  {...register("nombre", { required: true })}
+                />
+              </div>
+
+              <div className="mb-3">
+                <label className="form-label fw-semibold">Correo</label>
+                <input
+                  type="email"
+                  className="form-control form-control-lg"
+                  placeholder="correo@ejemplo.com"
+                  {...register("email", { required: true })}
+                />
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-semibold">Contraseña</label>
+                <input
+                  type="password"
+                  className="form-control form-control-lg"
+                  placeholder="Ej. MiClave123!"
+                  {...register("password", { required: true })}
+                />
+              </div>
+
+              <button type="submit" className="btn btn-primary btn-lg w-100 fw-semibold mb-2" disabled={cargando}>
+                {cargando ? "Guardando..." : "Registrarse"}
+              </button>
+
+              <Link to="/login" className="btn btn-outline-secondary w-100">
+                Ya tengo cuenta
+              </Link>
+            </form>
           </div>
+        </div>
 
-          <div className="mb-3">
-            <label className="form-label fw-semibold">Correo</label>
-            <input
-              type="email"
-              className="form-control form-control-lg"
-              placeholder="correo@ejemplo.com"
-              {...register("email", { required: true })}
-            />
-          </div>
-
-          <div className="mb-3">
-            <label className="form-label fw-semibold">Contraseña</label>
-            <input
-              type="password"
-              className="form-control form-control-lg"
-              placeholder="Ej. MiClave123!"
-              {...register("password", { required: true })}
-            />
-          </div>
-
-          <div className="bg-body-tertiary border rounded-3 p-3 mb-3 small">
-            <div className="fw-semibold mb-1 text-dark">Resumen de tu registro:</div>
-            <div className="text-truncate"><b>Usuario:</b> {usuario || "sin escribir"}</div>
-            <div className="text-truncate"><b>Correo:</b> {correo || "sin escribir"}</div>
+        <div className="col-12 col-md-6">
+          <div className="bg-body-tertiary border rounded-4 p-4 small">
+            <div className="fw-semibold mb-2 text-dark">Resumen y sugerencias:</div>
+            <div className="text-truncate"><b>Usuario:</b> {usuario || "sin escribir (ej. jess_01)"}</div>
+            <div className="text-truncate"><b>Correo:</b> {correo || "sin escribir (ej. correo@dominio.com)"}</div>
             <div className="text-truncate"><b>Contraseña:</b> {clave ? "•".repeat(clave.length) : "sin escribir"}</div>
             <hr className="my-2" />
             <div className={largoOk ? "text-success fw-semibold" : "text-danger"}>
@@ -131,15 +151,7 @@ export default function Registro() {
               {especialOk ? "✓" : "✕"} Al menos un carácter especial (!@#$%...)
             </div>
           </div>
-
-          <button type="submit" className="btn btn-primary btn-lg w-100 fw-semibold mb-2" disabled={cargando}>
-            {cargando ? "Guardando..." : "Registrarse"}
-          </button>
-
-          <Link to="/login" className="btn btn-outline-secondary w-100">
-            Ya tengo cuenta
-          </Link>
-        </form>
+        </div>
       </div>
     </div>
   );
