@@ -23,6 +23,8 @@ export default function Registro() {
     let mensaje = "Completa todos los campos para registrarte.";
     if (errores.nombre) {
       mensaje = "Falta escribir tu usuario.";
+    } else if (errores.email?.type === "pattern") {
+      mensaje = "Escribe un correo electrónico válido.";
     } else if (errores.email) {
       mensaje = "Falta escribir tu correo.";
     } else if (errores.password) {
@@ -47,8 +49,8 @@ export default function Registro() {
     }
 
     const payload = {
-      usuario: datos.nombre,
-      correo: datos.email,
+      usuario: datos.nombre.trim(),
+      correo: datos.email.trim(),
       password: datos.password
     };
 
@@ -61,7 +63,7 @@ export default function Registro() {
         await Swal.fire({
           icon: "success",
           title: "¡Registro exitoso!",
-          html: `Usuario: <b>${datos.nombre}</b><br/>Correo: <b>${datos.email}</b>`
+          html: `Usuario: <b>${payload.usuario}</b><br/>Correo: <b>${payload.correo}</b>`
         });
         navigate("/login");
       } else {
@@ -95,11 +97,7 @@ export default function Registro() {
                 <input
                   type="text"
                   className="form-control form-control-lg"
-<<<<<<< HEAD
-                  placeholder="Ej. Jess12345678?"
-=======
-                  placeholder="Jess12345678?....."
->>>>>>> 328d6d8c42121be54e7728660dcd71151df505d9
+                  placeholder="Ej. jess_01"
                   {...register("nombre", { required: true })}
                 />
               </div>
@@ -110,7 +108,10 @@ export default function Registro() {
                   type="email"
                   className="form-control form-control-lg"
                   placeholder="correo@ejemplo.com"
-                  {...register("email", { required: true })}
+                  {...register("email", {
+                    required: true,
+                    pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+                  })}
                 />
               </div>
 
