@@ -95,7 +95,11 @@ export default function Registro() {
                 <input
                   type="text"
                   className="form-control form-control-lg"
+<<<<<<< HEAD
                   placeholder="Ej. Jess12345678?"
+=======
+                  placeholder="Jess12345678?....."
+>>>>>>> 328d6d8c42121be54e7728660dcd71151df505d9
                   {...register("nombre", { required: true })}
                 />
               </div>
