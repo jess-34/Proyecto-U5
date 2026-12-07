@@ -95,7 +95,7 @@ export default function Registro() {
                 <input
                   type="text"
                   className="form-control form-control-lg"
-                  placeholder="Ej. edwin123"
+                  placeholder="Ej. Jess12345678?"
                   {...register("nombre", { required: true })}
                 />
               </div>
@@ -115,7 +115,7 @@ export default function Registro() {
                 <input
                   type="password"
                   className="form-control form-control-lg"
-                  placeholder="Ej. MiClave123!"
+                  placeholder="Ej. Contraseña!"
                   {...register("password", { required: true })}
                 />
               </div>
